@@ -1,0 +1,37 @@
+Aula 07 - Subtrator Completo
+
+Aluno: Pedro Henrique Costa Teixeira
+
+Objetivo do projeto: Implementar e testar o circuito lógico de um Subtrator Completo (Full Subtractor), capaz de realizar a subtração entre dois bits considerando um empréstimo de entrada (Borrow In). Após a implementação e validação do circuito, o projeto foi salvo como um bloco de circuito lógico (“Block Symbol/File”) para reutilização em projetos posteriores no Quartus, especialmente no desenvolvimento do subtrator de palavras de 4 bits da Aula 08.
+
+Lógica utilizada: O circuito do subtrator completo recebe três entradas: A, B e Bin (Borrow In). O objetivo do sistema é realizar a operação binária:
+
+A - B - Bin
+
+gerando duas saídas:
+
+D (Difference): resultado da diferença;
+Bout (Borrow Out): empréstimo gerado para a próxima operação.
+
+Para encontrar a solução lógica do circuito, foi utilizada a tabela verdade com os 8 possíveis casos de combinação entre as entradas A, B e Bin. A partir da análise dos casos, foi possível simplificar as expressões booleanas responsáveis pelas saídas do sistema.
+
+A saída da diferença (D) foi implementada utilizando operações XOR, pois o comportamento da diferença binária segue exatamente a lógica de uma soma exclusiva entre os bits envolvidos. Já a saída Bout foi construída utilizando portas NOT, AND, OR e XOR, permitindo identificar corretamente os casos em que a operação necessita realizar empréstimo binário.
+
+As expressões simplificadas utilizadas foram:
+
+D = A ⊕ B ⊕ Bin
+Bout = (~A · (B ⊕ Bin)) + (B · Bin)
+
+Após os testes em hardware e validação da tabela verdade, o circuito foi convertido em um bloco lógico reutilizável (.bsf), permitindo sua utilização como componente modular em sistemas maiores desenvolvidos no Quartus.
+
+Placa utilizada: Placa Pequena (DE0-CV)
+Cyclone V: 5CEBA4F23C7
+
+Inputs:
+A - PIN_U13 / SW0
+B - PIN_V13 / SW1
+Bin - PIN_T13 / SW2
+
+Outputs:
+D - PIN_AA2 / LEDR0
+Bout - PIN_AA1 / LEDR1
